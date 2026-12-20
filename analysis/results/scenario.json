@@ -1,0 +1,15 @@
+{
+  "scenario": {
+    "alan_m2": 1000,
+    "imar_durumu": "Tarla",
+    "arsa_tipi": null,
+    "tapu_durumu": "Müstakil Tapulu",
+    "kimden": "Emlak Ofisinden",
+    "kaks_emsal": null,
+    "gabari": null
+  },
+  "median": 2666.7294921875,
+  "step": 300,
+  "cells": 15201,
+  "support": "Inside the sample convex hull, at most 5 km from a listing, with complete 250 m raster windows."
+}
