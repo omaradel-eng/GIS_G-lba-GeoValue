@@ -1,0 +1,51 @@
+imar_durumu
+Arazi
+Bağ & Bahçe
+Eğitim
+Konut
+Sanayi
+Tarla
+Tarla + Bağ
+Ticari
+Ticari + Konut
+Villa
+Zeytinlik
+Özel Kullanım
+
+arsa_tipi
+Bahçe
+Bağ
+Konut+Ticaret
+Muhtelif Arsa
+Tarla
+Çiftlik
+Özel kullanım
+İmarlı Villa
+İmarlı-Konut
+İmarlı-Sanayi
+İmarlı-Ticari
+
+tapu_durumu
+Hisseli Tapu
+Kooperatif Hisseli Tapu
+Kooperatiften Hisseli Tapu
+Müstakil Parsel
+Müstakil Tapulu
+Tapu Kaydı Yok
+Tapu Yok
+Yabancıdan
+
+kimden
+Emlak Ofisinden
+Sahibinden
+
+gabari
+11.5
+12.5
+21.5
+3.5
+4.5
+6.5
+7.5
+9.5
+Serbest

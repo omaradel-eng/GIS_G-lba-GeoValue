@@ -1,0 +1,9 @@
+dataset,features,native_m,source_period,start_inclusive,end_exclusive,first_available,last_available,images,method,grid_m,epsg,radius_m
+COPERNICUS/S2_SR_HARMONIZED,"ndvi,ndbi,mndwi,ndbi_change",10/20,,2026-09-15,2026-12-15,2026-09-16,2026-11-25,30,"Band medians, then indices. SCL 4/5/6. NDBI change = recent minus baseline.",30,32636,250
+COPERNICUS/S2_SR_HARMONIZED,ndbi_change baseline,10/20,,2020-09-15,2020-12-15,2020-09-15,2020-12-07,72,Same method as recent.,30,32636,250
+NOAA/VIIRS/DNB/MONTHLY_V1/VCMCFG,viirs_ntl,463.83,,2024-01-01,2026-12-01,2024-01-01,2026-09-01,33,Monthly avg_rad mean where cf_cvg > 0.,30,32636,250
+USGS/SRTMGL1_003,"elevation,slope",30,2000-02,,,,,1,"Elevation in metres, slope in degrees.",30,32636,250
+ESA/WorldCover/v200/2021,"wc_built,wc_crop,wc_tree",10,2021,,,,,1,"Cell fractions for classes 50,40,10.",30,32636,250
+GOOGLE/DYNAMICWORLD/V1,"dw_built_2026,dw_built_change",10,,2026-06-01,2026-12-15,2026-06-01,2026-12-08,206,"Mean built probability, recent minus baseline for change.",30,32636,250
+GOOGLE/DYNAMICWORLD/V1,dw_built_change baseline,10,,2021-06-01,2021-12-15,2021-06-05,2021-12-12,173,Mean built probability.,30,32636,250
+COPERNICUS/S2_SR_HARMONIZED,RGB display only,10,,2026-09-15,2026-12-15,2026-09-16,2026-11-25,30,"Median composite B4 B3 B2, 0-3000, SCL 4/5/6 mask",,,

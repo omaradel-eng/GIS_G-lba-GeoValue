@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GIS_Gölbaşı GeoValue • GIS & machine learning</title><link rel="stylesheet" href="style.css"><style>
+#map.satellite{background:#253b37}#map.satellite #legend{width:235px}
+#legend .satmeta{font-size:12px;color:#42625f;margin:3px 0 7px}
+#legend .sathead{display:flex;align-items:center;justify-content:space-between}
+#legend .sathead b{font-size:14px}
+#legend .sathead span{font-size:11px;color:#107362;font-weight:700}
+#legend label{cursor:pointer;display:flex;align-items:center;gap:4px}
+#legend input{width:14px;margin:0;accent-color:#007466}
+#map.satellite #scale{background:#ffffffcf;border-radius:4px}
+@media(max-width:560px){.toggle{max-width:calc(100% - 60px);gap:0}.toggle button{padding:8px 6px;font-size:11px;white-space:nowrap}#map.satellite #legend{width:194px}#legend .satmeta{font-size:10px}.satellite .mapcredit{font-size:8px}}
+@media(max-width:370px){.toggle button{padding:8px 4px;font-size:10px}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="36" height="38" viewBox="0 0 40 40" fill="none" stroke="#bdf2bd" stroke-width="2"><path d="M3 14 20 5l17 9-17 9zM3 21l17 9 17-9M3 28l17 9 17-9"/><path d="m13 9 17 9M9 17l17-9"/></svg><div>GIS_Gölbaşı <b>GeoValue</b><small>GIS & MACHINE LEARNING</small></div></div>
+<nav><button class="on">Explore</button><button>Listings</button><button>Model lab</button></nav>
+<div class="actions"><span id="state"></span><button class="download" id="export">↓ &nbsp; Export CSV</button></div></header>
+<div class="bar" id="filters">
+<label class="search"><span>⌕</span><input placeholder="Find a neighbourhood" id="query" aria-label="Neighbourhood"></label>
+<select id="zoning" aria-label="Zoning"></select><select id="price" aria-label="Estimated price per square metre"><option value="">All values / m²</option><option value="0">Under 2,000 TL</option><option value="1">2,000 – &lt;5,000 TL</option><option value="2">5,000 – &lt;10,000 TL</option><option value="3">10,000+ TL</option></select>
+<input aria-label="Maximum asking price" type="number" id="budget" min="0" placeholder="Max budget (TL)"><input type="number" aria-label="Minimum area" id="areaMin" min="0" placeholder="Min area (m²)">
+<select id="deal" aria-label="Asking price comparison"><option value="">Any offer</option><option>Below</option><option>In range</option><option>Above</option></select><button class="light" id="reset">Reset</button>
+<strong id="count"></strong></div>
+<main>
+<section id="explorer">
+<div id="map"><canvas aria-label="Gölbaşı valuation grid. Drag to move, scroll to zoom or click a location."></canvas>
+<div class="toggle"><button class="active">Land value</button><button>Price index</button><button>Points</button><button>Satellite</button></div>
+<div class="tools"><button title="Zoom in" aria-label="Zoom in" id="plus">+</button><button title="Zoom out" aria-label="Zoom out" id="minus">−</button><button id="home" title="Fit study area" aria-label="Fit study area">⌖</button></div>
+<div id="legend"></div><div id="scale"></div><div class="mapcredit">© OpenStreetMap contributors · SRTM · Earth Engine exports</div><div id="tip" hidden></div><div id="notice" hidden></div></div>
+<aside><div id="detail"></div>
+<form id="scenario">
+<h3>Test a scenario <button type="button" class="light" id="restore">Restore</button></h3>
+<div class="fields">
+<label>Area (m²)<input id="area" type="number" min="1" max="100000000" required step="any"></label>
+<label>Zoning<select id="zone"></select></label>
+<label>Floor area ratio<input type="number" id="far" step="any" min="0" max="20" placeholder="Unknown"></label>
+<label>New park (m)<input type="number" id="park" step="any" min="0" max="200000" placeholder="Distance"></label>
+</div>
+<label>Total asking price (TL)<input type="number" min="1" max="10000000000000" id="asking" step="any" placeholder="Optional"></label>
+<button class="primary">Calculate scenario &nbsp; →</button>
+<div id="result" hidden></div>
+</form>
+<details><summary>Location &amp; access</summary><div id="access"></div></details>
+<details><summary>How to read the map</summary><p>The coloured cells represent the same 1,000 m² Tarla plot, individual title, agency seller, unknown height and floor ratio. The index sets the median mapped cell to 100. Grey terrain lies beyond the modelling footprint. The map does not verify zoning or buildability.</p><p>Dots show listing estimates from spatial validation. The asking price is compared to that estimate using a ±15% band. The filters affect the dots. Satellite shows a 10 m Sentinel-2 median RGB composite from 30 source images acquired 16 September to 25 November 2026. The Google Earth Engine filter was 15 September through 14 December 2026. Some masked pixels are black. Only the coloured valuation footprint supports grid estimates. Neighbourhood labels show approximate sample centres.</p></details>
+</aside></section>
+<section id="listings" hidden><h1>Browse listings</h1><p id="subtitle">Sorted by asking price relative to the held-out estimate. Select a row to see the location.</p>
+<div class="table"><table><thead><tr><th>Neighbourhood</th><th>Zoning / type</th><th>Area</th><th>Asking total</th><th>Estimate / m²</th><th>Ask vs. estimate</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="lab" hidden><h1>Model lab</h1><p>Gölbaşı, Ankara · XGBoost · Five spatial folds · 5 km blocks</p>
+<div id="stats"></div>
+<div class="labgrid"><article><h2>Update the study</h2><p>Upload new labelled points as CSV or GeoJSON. Use WGS 84 coordinates. Enter area in m² and asking price per m² in TL. Leave spatial fields blank for server calculation. Upload only data you may share with this server.</p>
+<p><a href="template.csv" download>CSV template ↓</a> &nbsp; <a href="allowed.txt" target="_blank">Allowed categories ↗</a></p>
+<input type="file" accept=".csv,.geojson,.json" id="file">
+<div class="flex"><button class="secondary" id="check">Validate</button><button class="primary" id="fit" disabled>Retrain &amp; remap</button></div>
+<p id="status" role="status"></p><p>Each update adds one upload to the original data for this tab. Export before refreshing. Refreshing restores V3.</p></article>
+<article><h2>Model and limits</h2><p>Each listing is evaluated using other geographic blocks. The final model uses all rows to predict new locations. Two original sites use approximate map centres.</p><div id="compare"></div>
+<p>The original XGBoost model scored 0.320 R² on 10 km blocks. Only 16.6% of its held-out estimates were within 15% of the observed asking price. The largest average SHAP contributions came from hospital distance, night lights and elevation.</p>
+<button class="secondary" id="gridExport">Download valuation grid ↓</button></article></div>
+<article><h2>Data and scope</h2><p>The model uses 7 listing attributes, 6 distances and 12 environmental variables. The 300 m grid includes 15,201 centres inside the original sample hull and within 5 km of an original listing. The map excludes some district areas and may contain water or protected land. Scenarios show model sensitivity only.</p><p>Team survey, December 2026 · © OpenStreetMap contributors, ODbL, openstreetmap.org/copyright · Sentinel-2, VIIRS, SRTM, ESA WorldCover and Dynamic World. Satellite imagery contains modified Copernicus Sentinel data (2026). <a href="earth_engine_sources.csv" download>Source dates ↓</a></p></article></section>
+</main>
+<footer><span id="people"></span><span>Advisor · Dr. Öğr. Üyesi Sohaib K. M. Abujayyab</span><strong>Indicative estimates only. This is not a licensed appraisal.</strong></footer>
+<script src="team.js"></script><script src="snapshot.js"></script><script src="atlas.js?v=rgb1"></script>
+</body></html>
