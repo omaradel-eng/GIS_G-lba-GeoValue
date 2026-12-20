@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this project when using the software."
+title: "GIS_Gölbaşı GeoValue"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: "AL-KHADER"
+    given-names: "OMAR ADEL OMAR"
+    affiliation: "Karabük University"
+  - family-names: "ABAKAR"
+    given-names: "HACHIM SALEH"
+    affiliation: "Karabük University"
+abstract: "Web GIS for exploring estimated land asking prices in Gölbaşı, Ankara. Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab"
