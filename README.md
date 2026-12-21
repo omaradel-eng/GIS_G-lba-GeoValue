@@ -9,8 +9,9 @@ HACHIM SALEH ABAKAR
 
 **Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
 
-**Live application** — Deployment link pending  
-**Zenodo** — DOI pending
+**Live application** — [Open Website](https://gis-g-lba-geovalue.onrender.com/)
+
+**Zenodo** — [DOI: 10.5281/zenodo.25463821](https://doi.org/10.5281/zenodo.25463821)
 
 ## Exploring land asking prices in Gölbaşı, Ankara
 
