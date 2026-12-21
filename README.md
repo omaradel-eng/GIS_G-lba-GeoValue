@@ -1,4 +1,5 @@
 # GIS_Gölbaşı GeoValue
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25463821.svg)](https://doi.org/10.5281/zenodo.25463821)
 
 CME434 Coğrafi Bilgi Sistemleri, Karabük Üniversitesi
 
